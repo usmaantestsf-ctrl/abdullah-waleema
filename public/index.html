@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Waleema · Mr &amp; Mrs Abdullah</title>
+<meta name="description" content="You are warmly invited to the Waleema of Mr & Mrs Abdullah · Monday, 15 March 2027 · Sapphire Banquet Hall, Beruwala">
+<meta name="theme-color" content="#0a1633">
+
+<!-- Link preview (WhatsApp / Facebook). Replace SITE_URL with the live address after deploy. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Waleema · Mr & Mrs Abdullah">
+<meta property="og:description" content="Monday, 15 March 2027 · Sapphire Banquet Hall, Beruwala. Tap to open your invitation.">
+<meta property="og:image" content="SITE_URL/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<!-- Amiri, subset to only the Arabic letters used on this page (a few KB) -->
+<link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap&text=%20%D8%A7%D8%A8%D8%AC%D8%AD%D8%AE%D8%B1%D8%B2%D8%B3%D8%B9%D9%81%D9%83%D9%84%D9%85%D9%86%D9%87%D9%88%D9%8A%D9%8B%D9%8D%D9%8E%D9%8F%D9%90%D9%91%D9%92%D9%B0%D9%B1" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero-v5.webp" type="image/webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2313307a'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-style='italic' font-size='32' fill='%23e6e9ef' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+
+<style>
+:root{
+  --night:#07112a;
+  --royal:#13307a;
+  --peacock:#1f4fb4;
+  --teal:#1c8a8f;
+  --silver:#dfe3ea;
+  --silver-2:#aeb6c4;
+  --silver-3:#7d8798;
+  --pearl:#f5f2ec;
+  --text:#e9ecf2;
+  --muted:#a9b3c6;
+  --line:rgba(223,227,234,.22);
+  --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans:"Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --arabic:"Amiri", "Traditional Arabic", serif;
+  --silver-grad:linear-gradient(135deg,#8d96a6 0%,#f3f5f8 28%,#b6bdc9 50%,#ffffff 64%,#9099a9 100%);
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100svh;
+  background:var(--night);
+  color:var(--text);
+  font:300 16px/1.65 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body.locked{overflow:hidden;height:100svh}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+/* ---------- backdrop: deep peacock night + fine jaali lattice (no blur filters: smooth on phones) ---------- */
+.sky{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgba(31,79,180,.55), transparent 60%),
+    radial-gradient(70% 40% at 105% 60%, rgba(28,138,143,.20), transparent 65%),
+    radial-gradient(80% 50% at -10% 85%, rgba(19,48,122,.55), transparent 60%),
+    linear-gradient(180deg,#0a1633 0%,#07112a 55%,#050c20 100%);
+}
+.sky::after{
+  content:"";position:absolute;inset:0;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23dfe3ea' stroke-width='.8'%3E%3Cpath d='M28 6l6.4 15.6L50 28l-15.6 6.4L28 50l-6.4-15.6L6 28l15.6-6.4z'/%3E%3Crect x='17' y='17' width='22' height='22' transform='rotate(45 28 28)'/%3E%3Cpath d='M0 0l6 6M56 0l-6 6M0 56l6-6M56 56l-6-6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:56px 56px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 70%);
+          mask-image:linear-gradient(180deg,#000 0%,transparent 70%);
+}
+
+/* ---------- envelope screen ---------- */
+.gate{
+  position:fixed;inset:0;z-index:50;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;
+  padding:24px 16px calc(24px + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(90% 55% at 50% 45%, rgba(31,79,180,.45), transparent 70%),
+    linear-gradient(180deg,#0a1633,#050c20);
+  transition:opacity .8s ease;
+}
+.gate.p4{opacity:0}
+.gate.gone{display:none}
+.gate-hi{text-align:center;transition:opacity .4s ease, transform .6s var(--ease)}
+.gate-hi small{display:block;font:400 11px/1 var(--sans);letter-spacing:.38em;text-transform:uppercase;color:var(--silver-2);margin-bottom:12px}
+.gate-hi p{font:italic 400 clamp(22px,6.4vw,28px)/1.25 var(--serif);color:var(--pearl)}
+.gate-tap{font:400 11px/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--silver-2);animation:breathe 2.2s ease-in-out infinite;transition:opacity .3s ease}
+@keyframes breathe{50%{opacity:.45}}
+
+.envelope{
+  position:relative;
+  width:min(86vw,360px);
+  aspect-ratio:1.45/1;
+  perspective:900px;
+  cursor:pointer;
+  transition:transform .8s var(--ease);
+  -webkit-tap-highlight-color:transparent;
+}
+.envelope:not(.p1){animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.env-back,.env-front,.env-flap{position:absolute;inset:0;border-radius:6px}
+.env-back{
+  background:linear-gradient(160deg,#1a3a8c,#102766 60%,#0c1f52);
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(223,227,234,.12) inset;
+}
+.env-card{
+  position:absolute;left:6%;right:6%;top:8%;height:84%;z-index:1;
+  background:linear-gradient(180deg,#fbfaf7,#efece5);
+  border-radius:4px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  color:#13307a;text-align:center;
+  transform:translateY(0);
+  transition:transform .75s var(--ease);
+  will-change:transform;
+}
+.env-card::before{content:"";position:absolute;inset:7px;border:1px solid rgba(19,48,122,.25);border-radius:2px}
+.env-card small{font:500 9px/1 var(--sans);letter-spacing:.35em;text-transform:uppercase;color:#7d8798}
+.env-card b{font:italic 500 clamp(20px,6vw,26px)/1.1 var(--serif)}
+.env-front{
+  z-index:2;
+  background:linear-gradient(160deg,#173783,#112c71);
+  clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);
+}
+.env-front::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to top,#1d4299,#173783 70%);
+  clip-path:polygon(0 100%,50% 50%,100% 100%);
+}
+.env-flap{
+  z-index:3;
+  transform-origin:50% 0;
+  transform:rotateX(0deg);
+  transition:transform .65s cubic-bezier(.45,0,.25,1);
+  will-change:transform;
+}
+.env-flap::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:62%;
+  background:linear-gradient(180deg,#1f449f,#163684);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+}
+.env-flap::after{ /* flap edge shadow without costly filters */
+  content:"";position:absolute;inset:0 0 auto 0;height:64%;z-index:-1;
+  background:rgba(0,0,0,.28);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+}
+.seal{
+  position:absolute;left:50%;top:62%;z-index:4;
+  width:clamp(84px,24vw,98px);aspect-ratio:1;
+  margin:calc(clamp(84px,24vw,98px) / -2) 0 0 calc(clamp(84px,24vw,98px) / -2);
+  border:0;border-radius:50%;cursor:pointer;background:transparent;
+  transition:transform .45s var(--ease), opacity .35s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.seal svg{width:100%;height:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.seal::after{
+  content:"";position:absolute;inset:-8px;border-radius:50%;
+  border:1px solid rgba(223,227,234,.55);
+  animation:ring 2.2s ease-out infinite;
+}
+@keyframes ring{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.seal:focus-visible{outline:2px solid var(--silver);outline-offset:6px}
+
+/* opening sequence – driven by p1..p4 classes from JS */
+.p1 .seal{transform:scale(1.15) rotate(-8deg);opacity:0;transition:transform .4s var(--ease), opacity .3s ease .1s}
+.p1 .seal::after{display:none}
+.gate.p1 .gate-tap{opacity:0;animation:none}
+.gate.p1 .gate-hi{opacity:0;transform:translateY(-12px)}
+.p2 .env-flap{transform:rotateX(180deg)}
+.flipped .env-flap{z-index:0}
+.p3 .env-card{transform:translateY(-56%)}
+.gate.p4 .envelope{transform:translateY(-4%) scale(1.04)}
+
+/* ---------- invitation ---------- */
+main{
+  position:relative;z-index:1;
+  width:100%;max-width:480px;margin:0 auto;
+  padding:calc(40px + env(safe-area-inset-top)) 20px calc(48px + env(safe-area-inset-bottom));
+  text-align:center;
+}
+section{margin-top:56px}
+section:first-child{margin-top:0}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s ease, transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+.kicker{font:400 11px/1.4 var(--sans);letter-spacing:.36em;text-transform:uppercase;color:var(--silver-2)}
+.arabic{font-family:var(--arabic);direction:rtl;line-height:1.9}
+.bism{font-size:clamp(24px,7vw,30px);color:var(--silver)}
+
+.divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px auto;color:var(--silver-2)}
+.divider::before,.divider::after{content:"";height:1px;width:64px;background:linear-gradient(90deg,transparent,var(--silver-3))}
+.divider::after{transform:scaleX(-1)}
+.divider svg{width:16px;height:16px}
+
+/* hero: pointed mihrab-style silver frame, slow drift + light sweep + twinkles */
+.hero{position:relative;margin-top:26px}
+.frame{
+  position:relative;width:min(78vw,330px);aspect-ratio:3/4;margin:0 auto;
+  padding:3px;background:var(--silver-grad);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400' preserveAspectRatio='none'%3E%3Cpath d='M0 400V130C0 70 70 40 150 0C230 40 300 70 300 130V400Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400' preserveAspectRatio='none'%3E%3Cpath d='M0 400V130C0 70 70 40 150 0C230 40 300 70 300 130V400Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+.frame-in{
+  position:relative;width:100%;height:100%;overflow:hidden;background:#0c1f52;
+  -webkit-mask:inherit;mask:inherit;
+}
+.frame-in img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform-origin:50% 52%;will-change:transform}
+body.opened .frame-in img{animation:kenburns 14s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.08)}}
+.frame-in::after{
+  content:"";position:absolute;inset:-20%;
+  background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.18) 50%,transparent 58%);
+  transform:translateX(-100%);
+}
+body.opened .frame-in::after{animation:sweep 7s ease-in-out 1s infinite}
+@keyframes sweep{0%{transform:translateX(-100%)}35%,100%{transform:translateX(100%)}}
+.twinkle{position:absolute;width:10px;height:10px;color:#fff;pointer-events:none;opacity:0}
+.twinkle svg{width:100%;height:100%}
+body.opened .twinkle{animation:tw 3.2s ease-in-out infinite}
+.twinkle.t1{top:12%;left:14%;animation-delay:.4s!important}
+.twinkle.t2{top:34%;right:10%;width:14px;height:14px;animation-delay:1.5s!important}
+.twinkle.t3{bottom:16%;left:9%;width:8px;height:8px;animation-delay:2.4s!important}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:.95;transform:scale(1) rotate(45deg)}}
+.frame-glow{position:absolute;left:12%;right:12%;bottom:-16px;height:34px;background:radial-gradient(closest-side,rgba(31,79,180,.7),transparent);z-index:-1}
+
+/* hosts & couple */
+.hosts{margin-top:34px}
+.hosts .names{margin-top:14px;font:500 clamp(19px,5.4vw,22px)/1.35 var(--serif);color:var(--pearl)}
+.hosts .names span{display:block;font:italic 400 17px/1.6 var(--serif);color:var(--silver-2)}
+.lede{margin:18px auto 0;max-width:30ch;font:italic 400 clamp(18px,5vw,20px)/1.5 var(--serif);color:var(--muted)}
+.couple{
+  margin-top:12px;
+  font:italic 500 clamp(46px,14vw,62px)/1.05 var(--serif);
+  background:var(--silver-grad);background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 6s linear infinite;
+}
+@keyframes shine{to{background-position:-200% 0}}
+.couple em{display:block;font:italic 400 .46em/1.2 var(--serif);letter-spacing:.06em;margin-bottom:2px;color:var(--silver-2);-webkit-text-fill-color:var(--silver-2)}
+
+.dua .arabic{font-size:clamp(21px,6vw,26px);line-height:2;color:var(--silver)}
+.dua .translit{margin-top:8px;font:italic 500 18px/1.5 var(--serif);color:var(--pearl)}
+.dua .meaning{margin:8px auto 0;max-width:32ch;font:400 15px/1.6 var(--sans);color:var(--muted)}
+
+/* event card */
+.card{
+  position:relative;
+  background:linear-gradient(180deg,rgba(26,58,140,.45),rgba(10,22,51,.7));
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:34px 22px 26px;
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.06);
+  overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;width:220px;height:220px;right:-90px;top:-90px;border-radius:50%;
+  background:radial-gradient(circle,rgba(28,138,143,.35),transparent 65%);
+}
+.card h2{font:400 12px/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--silver)}
+.date{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;margin:24px 0 8px}
+.date .side{font:400 12px/1.3 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--silver-2);padding:10px 0;border-block:1px solid var(--line)}
+.medal{
+  width:96px;height:96px;border-radius:50%;
+  display:grid;place-content:center;
+  background:radial-gradient(circle at 35% 30%,#22489f,#0e2460 70%);
+  box-shadow:0 0 0 2px #0a1633, 0 0 0 3.5px #c9ced8, 0 12px 26px -8px rgba(0,0,0,.6);
+}
+.medal b{font:500 44px/1 var(--serif);color:var(--pearl)}
+.medal span{font:400 10px/1 var(--sans);letter-spacing:.28em;color:var(--silver-2);margin-top:4px}
+.rows{margin:22px 0 4px;display:grid;gap:14px;text-align:left}
+.row{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:rgba(7,17,42,.45);border:1px solid rgba(223,227,234,.08)}
+.row svg{flex:none;width:22px;height:22px;color:var(--silver);margin-top:2px}
+.row b{display:block;font:500 19px/1.3 var(--serif);color:var(--pearl)}
+.row span{font-size:14px;color:var(--muted)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:50px;padding:0 26px;border-radius:999px;border:0;cursor:pointer;
+  font:500 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;
+  color:#0a1633;background:var(--silver-grad);background-size:160% 100%;
+  box-shadow:0 10px 24px -10px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.8);
+  transition:background-position .6s ease, transform .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:hover{background-position:100% 0}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px}
+.btn.block{width:100%}
+
+.cal{margin-top:22px}
+.cal-menu{
+  display:grid;gap:8px;
+  max-height:0;overflow:hidden;opacity:0;transition:max-height .4s ease, opacity .3s ease, margin .3s ease;
+}
+.cal.open .cal-menu{max-height:200px;opacity:1;margin-top:10px}
+.cal-menu a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;border-radius:12px;text-decoration:none;font-size:14px;letter-spacing:.06em;color:var(--text);background:rgba(7,17,42,.55);border:1px solid var(--line)}
+
+/* map */
+.map{
+  position:relative;margin-top:18px;border-radius:20px;overflow:hidden;
+  border:1px solid var(--line);aspect-ratio:4/3;background:#0e2460;
+  box-shadow:0 24px 50px -28px rgba(0,0,0,.8);
+}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.map-load{position:absolute;inset:0;display:grid;place-content:center;gap:10px;color:var(--muted);font-size:14px;border:0;width:100%;background:
+  radial-gradient(circle at 50% 45%,rgba(31,79,180,.5),transparent 60%),#0c1f52;cursor:pointer}
+.map-load svg{width:34px;height:34px;margin:0 auto;color:var(--silver)}
+.addr{margin:12px 0 14px;font:italic 400 17px/1.4 var(--serif);color:var(--muted)}
+
+/* countdown */
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.unit{
+  padding:16px 0 12px;border-radius:999px 999px 14px 14px;
+  background:linear-gradient(180deg,rgba(31,79,180,.35),rgba(7,17,42,.5));
+  border:1px solid var(--line);
+}
+.unit b{display:block;font:500 clamp(28px,8.5vw,36px)/1 var(--serif);color:var(--pearl);font-variant-numeric:tabular-nums}
+.unit span{display:block;margin-top:6px;font:400 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--silver-2)}
+.count-note{margin-top:16px;font:italic 400 19px/1.5 var(--serif);color:var(--silver)}
+
+/* RSVP – two WhatsApp reply buttons */
+.rsvp-intro{margin-top:10px;font:italic 400 19px/1.5 var(--serif);color:var(--muted)}
+.replies{display:grid;gap:12px;margin-top:22px}
+.reply{
+  display:flex;align-items:center;gap:16px;text-align:left;text-decoration:none;
+  padding:18px 18px;border-radius:18px;
+  border:1px solid var(--line);
+  background:rgba(7,17,42,.5);
+  transition:transform .2s ease, border-color .25s, background .25s;
+  -webkit-tap-highlight-color:transparent;
+}
+.reply:active{transform:scale(.98)}
+.reply.yes{background:linear-gradient(135deg,rgba(31,79,180,.65),rgba(13,36,96,.75));border-color:rgba(223,227,234,.45)}
+.reply:hover{border-color:var(--silver-2)}
+.reply .ic{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(223,227,234,.1);box-shadow:inset 0 0 0 1px rgba(223,227,234,.3)}
+.reply.yes .ic{background:var(--silver-grad);color:#13307a;box-shadow:none}
+.reply .ic svg{width:22px;height:22px}
+.reply b{display:block;font:500 21px/1.2 var(--serif);color:var(--pearl)}
+.reply span{display:block;margin-top:3px;font-size:13.5px;line-height:1.4;color:var(--muted)}
+.reply .wa{margin-left:auto;flex:none;width:20px;height:20px;color:var(--silver-2)}
+.wa-note{margin-top:14px;font-size:12.5px;color:var(--silver-3)}
+
+/* closing */
+.closing .arabic{font-size:clamp(24px,7vw,30px);color:var(--silver)}
+.closing p{margin-top:8px;font:italic 400 19px/1.5 var(--serif);color:var(--muted)}
+.closing .sign{margin-top:22px;font:500 12px/1.8 var(--sans);font-style:normal;letter-spacing:.3em;text-transform:uppercase;color:var(--silver-2)}
+footer{margin-top:40px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--silver-3)}
+
+@media (min-width:700px){ main{padding-top:64px} }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body class="locked">
+<div class="sky" aria-hidden="true"></div>
+
+<!-- ======= Envelope ======= -->
+<div class="gate" id="gate">
+  <div class="gate-hi">
+    <small id="greet">Assalamu alaikum</small>
+    <p>You are invited to a Waleema</p>
+  </div>
+
+  <div class="envelope" id="envelope">
+    <div class="env-back"></div>
+    <div class="env-card" aria-hidden="true">
+      <small>Waleema</small>
+      <b>Mr &amp; Mrs Abdullah</b>
+    </div>
+    <div class="env-front"></div>
+    <div class="env-flap"></div>
+    <button class="seal" id="seal" type="button" aria-label="Open the invitation">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <radialGradient id="sg" cx="38%" cy="32%" r="75%">
+            <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#cfd5de"/><stop offset="1" stop-color="#7d8798"/>
+          </radialGradient>
+          <linearGradient id="sr" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f6f7f9"/><stop offset="1" stop-color="#8e97a7"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#sg)" d="M50 2c4 0 6 4 10 5s8-1 11 1 3 7 6 10 8 3 10 7-1 8 0 11 6 6 6 10-4 6-5 10 1 8-1 11-7 3-10 6-3 8-7 10-8-1-11 0-6 6-10 6-6-4-10-5-8 1-11-1-3-7-6-10-8-3-10-7 1-8 0-11-6-6-6-10 4-6 5-10-1-8 1-11 7-3 10-6 3-8 7-10 8 1 11 0 6-6 10-6z"/>
+        <circle cx="50" cy="50" r="33" fill="none" stroke="url(#sr)" stroke-width="1.6" opacity=".9"/>
+        <circle cx="50" cy="50" r="29" fill="none" stroke="#7d8798" stroke-width=".6" stroke-dasharray="1.5 2.5"/>
+        <text x="50" y="60" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-weight="500" fill="#13307a"><tspan font-size="29">A</tspan><tspan font-size="17" dx="1.5" dy="-3" fill="#4a5a85">&amp;</tspan><tspan font-size="29" dx="1.5" dy="3">S</tspan></text>
+      </svg>
+    </button>
+  </div>
+
+  <div class="gate-tap">Tap the seal to open</div>
+</div>
+
+<!-- ======= Invitation ======= -->
+<main>
+  <section>
+    <p class="arabic bism reveal">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+
+    <div class="hero reveal">
+      <div class="frame">
+        <div class="frame-in">
+          <img src="assets/hero-v5.webp" width="720" height="960" alt="Illustration of the bride's hennaed hand held gently in the groom's hands">
+        </div>
+      </div>
+      <span class="twinkle t1" aria-hidden="true"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M8 0l1.6 6.4L16 8l-6.4 1.6L8 16l-1.6-6.4L0 8l6.4-1.6z"/></svg></span>
+      <span class="twinkle t2" aria-hidden="true"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M8 0l1.6 6.4L16 8l-6.4 1.6L8 16l-1.6-6.4L0 8l6.4-1.6z"/></svg></span>
+      <span class="twinkle t3" aria-hidden="true"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M8 0l1.6 6.4L16 8l-6.4 1.6L8 16l-1.6-6.4L0 8l6.4-1.6z"/></svg></span>
+      <div class="frame-glow" aria-hidden="true"></div>
+    </div>
+
+    <div class="hosts reveal">
+      <p class="kicker">With the praise of Allah</p>
+      <p class="names">
+        Al-Haj Rifkhan Mujahid
+        <span>&amp;</span>
+        Hajiani Najumiya Mulaffer
+      </p>
+    </div>
+
+    <p class="lede reveal">request the pleasure of your company at the Waleema of their beloved son</p>
+
+    <h1 class="couple reveal"><em>Mr &amp; Mrs</em> Abdullah</h1>
+
+    <div class="divider reveal" aria-hidden="true">
+      <svg viewBox="0 0 16 16"><path fill="currentColor" d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>
+    </div>
+
+    <div class="dua reveal">
+      <p class="arabic" lang="ar">بَارَكَ ٱللَّٰهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا<br>وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+      <p class="translit">Barakallahu lakuma, wa baraka alaykuma,<br>wa jama‘a baynakuma fi khair</p>
+      <p class="meaning">May Allah bless you both, shower His blessings upon you, and unite you in goodness.</p>
+    </div>
+  </section>
+
+  <!-- Event -->
+  <section class="reveal" aria-labelledby="evt">
+    <div class="card">
+      <h2 id="evt">The Waleema Dinner</h2>
+      <div class="date" aria-label="Monday, 15 March 2027">
+        <div class="side">Monday</div>
+        <div class="medal"><b>15</b><span>2027</span></div>
+        <div class="side">March</div>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <p><b>7:30 PM onwards</b><span>Dinner will be served</span></p>
+        </div>
+        <div class="row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <p><b>Sapphire Banquet Hall</b><span>Beruwala, Sri Lanka</span></p>
+        </div>
+      </div>
+
+      <div class="cal" id="cal">
+        <button class="btn block" id="calBtn" type="button" aria-expanded="false" aria-controls="calMenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v4M10 15h4"/></svg>
+          Save the date
+        </button>
+        <div class="cal-menu" id="calMenu">
+          <a id="gcal" href="#" target="_blank" rel="noopener">Google Calendar</a>
+          <a id="ical" href="#" download="waleema-mr-mrs-abdullah.ics">Apple / Outlook Calendar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map -->
+  <section class="reveal" aria-labelledby="mapH">
+    <p class="kicker" id="mapH">Finding the venue</p>
+    <div class="map" id="map">
+      <button class="map-load" id="mapLoad" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        Tap to view the map
+      </button>
+    </div>
+    <p class="addr">Sapphire Banquet Hall, Beruwala</p>
+    <a class="btn block" id="dirBtn" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>
+      Get directions
+    </a>
+  </section>
+
+  <!-- Countdown -->
+  <section class="reveal" aria-labelledby="cdLabel">
+    <p class="kicker" id="cdLabel">Until the Waleema</p>
+    <div class="count" id="count" role="timer" aria-live="off">
+      <div class="unit"><b id="cdD">0</b><span>Days</span></div>
+      <div class="unit"><b id="cdH">00</b><span>Hours</span></div>
+      <div class="unit"><b id="cdM">00</b><span>Mins</span></div>
+      <div class="unit"><b id="cdS">00</b><span>Secs</span></div>
+    </div>
+    <p class="count-note" id="cdNote" hidden></p>
+  </section>
+
+  <!-- RSVP -->
+  <section class="reveal" aria-labelledby="rsvpH">
+    <p class="kicker" id="rsvpH">Kindly reply</p>
+    <p class="rsvp-intro">Will you be joining us for this blessed evening?</p>
+
+    <div class="replies">
+      <a class="reply yes" id="replyYes" href="#" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg></span>
+        <span><b>Joyfully attending</b><span>In shaa Allah, I’ll be there</span></span>
+        <svg class="wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>
+      </a>
+      <a class="reply" id="replyNo" href="#" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 14.5A8 8 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/><path d="M17 4l.6 1.6 1.6.6-1.6.6L17 8.4l-.6-1.6-1.6-.6 1.6-.6z" fill="currentColor" stroke="none"/></svg></span>
+        <span><b>Regretfully unable</b><span>Sending my duas from afar</span></span>
+        <svg class="wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>
+      </a>
+    </div>
+    <!-- <p class="wa-note">Your reply goes to Abdullah on WhatsApp</p> -->
+  </section>
+
+  <!-- Closing -->
+  <section class="closing reveal">
+    <div class="divider" aria-hidden="true">
+      <svg viewBox="0 0 16 16"><path fill="currentColor" d="M8 0l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>
+    </div>
+    <p class="arabic" lang="ar">جَزَاكُمُ ٱللَّٰهُ خَيْرًا</p>
+    <p>Your presence and duas will make our joy complete.</p>
+    <p class="sign">With love<br>The family of Al-Haj Rifkhan Mujahid</p>
+  </section>
+
+  <footer>Dharga Town · March 2027</footer>
+</main>
+
+<script>
+/* ---------- details (edit here) ---------- */
+const EVENT = {
+  title: "Waleema · Mr & Mrs Abdullah",
+  start: "2027-03-15T19:30:00+05:30",   // Monday 15 March 2027, 7:30 PM Sri Lanka time
+  hours: 3,
+  venue: "Sapphire Banquet Hall, Beruwala, Sri Lanka",
+  lat: 6.4573971, lng: 79.9859689,
+  details: "Waleema dinner of Mr & Mrs Abdullah. Hosted by Al-Haj Rifkhan Mujahid & Hajiani Najumiya Mulaffer."
+};
+const WHATSAPP = "94770418951";   // Abdullah, +94 77 041 8951
+const MSG_YES = "Assalamu alaikum Abdullah! In shaa Allah, I will be attending your Waleema on Monday, 15 March. Barakallahu lakuma 🤍";
+const MSG_NO  = "Assalamu alaikum Abdullah. Regretfully I won't be able to attend your Waleema on 15 March, but my duas are with you both. Barakallahu lakuma 🤍";
+
+const $ = id => document.getElementById(id);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* optional personal greeting: ?to=Uncle%20Rizvi */
+const to = new URLSearchParams(location.search).get("to");
+if (to) $("greet").textContent = "Dear " + to.slice(0,60);
+
+/* ---------- opening: seal lifts → flap opens → card rises → page fades in ---------- */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+let opened = false;
+function openInvite(){
+  if (opened) return; opened = true;
+  const gate = $("gate"), env = $("envelope");
+  if (reduce){ gate.classList.add("gone"); start(); return; }
+  const at = (ms, fn) => setTimeout(fn, ms);
+  gate.classList.add("p1"); env.classList.add("p1");      // seal lifts away
+  at(220,  () => env.classList.add("p2"));                // flap swings open
+  at(520,  () => env.classList.add("flipped"));           // flap passes edge-on → tuck behind card
+  at(640,  () => env.classList.add("p3"));                // card rises
+  at(1350, () => { gate.classList.add("p4"); start(); }); // fade to invitation, content starts revealing
+  at(2200, () => gate.classList.add("gone"));
+}
+function start(){
+  scrollTo(0,0);
+  document.body.classList.remove("locked");
+  document.body.classList.add("opened");
+  revealOnScroll();
+}
+$("envelope").addEventListener("click", openInvite);
+$("seal").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openInvite(); }});
+
+/* ---------- scroll reveal ---------- */
+function revealOnScroll(){
+  const els = [...document.querySelectorAll(".reveal:not(.in)")];
+  if (reduce || !("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("in")); return; }
+  let k = 0;
+  els.forEach(e => { if (e.getBoundingClientRect().top < innerHeight) e.style.transitionDelay = (k++ * 120) + "ms"; });
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+  }), { rootMargin: "0px 0px -8% 0px" });
+  els.forEach(e => io.observe(e));
+}
+
+/* ---------- calendar ---------- */
+const startAt = new Date(EVENT.start), endAt = new Date(startAt.getTime() + EVENT.hours*3600e3);
+const stamp = d => d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+$("gcal").href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
+  action:"TEMPLATE", text:EVENT.title, dates:`${stamp(startAt)}/${stamp(endAt)}`, location:EVENT.venue, details:EVENT.details
+});
+const ics = [
+  "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Waleema//Invitation//EN","BEGIN:VEVENT",
+  "UID:waleema-abdullah-20270315@invite","DTSTAMP:"+stamp(new Date()),
+  "DTSTART:"+stamp(startAt),"DTEND:"+stamp(endAt),
+  "SUMMARY:"+EVENT.title,"LOCATION:"+EVENT.venue.replace(/,/g,"\\,"),"DESCRIPTION:"+EVENT.details.replace(/,/g,"\\,"),
+  "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:Waleema tomorrow","END:VALARM",
+  "END:VEVENT","END:VCALENDAR"
+].join("\r\n");
+$("ical").href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
+$("calBtn").addEventListener("click", () => {
+  const c = $("cal"); c.classList.toggle("open");
+  $("calBtn").setAttribute("aria-expanded", c.classList.contains("open"));
+});
+
+/* ---------- map & directions (served by Google, not Netlify) ---------- */
+const dest = `${EVENT.lat},${EVENT.lng}`;
+$("dirBtn").href = "https://www.google.com/maps/dir/?api=1&destination=" + dest + "&travelmode=driving";
+function loadMap(){
+  if ($("map").querySelector("iframe")) return;
+  const f = document.createElement("iframe");
+  f.title = "Map to Sapphire Banquet Hall, Beruwala";
+  f.loading = "lazy"; f.referrerPolicy = "no-referrer-when-downgrade";
+  f.src = "https://maps.google.com/maps?q=" + dest + "&z=16&output=embed";
+  $("map").appendChild(f);
+  $("mapLoad").remove();
+}
+$("mapLoad").addEventListener("click", loadMap);
+if ("IntersectionObserver" in window){
+  const mo = new IntersectionObserver(e => { if (e[0].isIntersecting && document.body.classList.contains("opened")){ loadMap(); mo.disconnect(); } }, { rootMargin:"200px" });
+  mo.observe($("map"));
+}
+
+/* ---------- countdown ---------- */
+const pad = n => String(n).padStart(2,"0");
+function tick(){
+  const ms = startAt - Date.now();
+  if (ms <= 0){
+    $("count").hidden = true; $("cdNote").hidden = false;
+    const over = Date.now() > endAt.getTime() + 2*3600e3;
+    $("cdLabel").textContent = over ? "Alhamdulillah" : "Today";
+    $("cdNote").textContent = over ? "Thank you for celebrating with us." : "The Waleema is happening now. We look forward to seeing you.";
+    return false;
+  }
+  const s = Math.floor(ms/1000);
+  $("cdD").textContent = Math.floor(s/86400);
+  $("cdH").textContent = pad(Math.floor(s%86400/3600));
+  $("cdM").textContent = pad(Math.floor(s%3600/60));
+  $("cdS").textContent = pad(s%60);
+  return true;
+}
+if (tick()) { const t = setInterval(() => { if (!tick()) clearInterval(t) }, 1000); }
+
+/* ---------- RSVP via WhatsApp ---------- */
+const wa = msg => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+$("replyYes").href = wa(MSG_YES);
+$("replyNo").href  = wa(MSG_NO);
+</script>
+</body>
+</html>
